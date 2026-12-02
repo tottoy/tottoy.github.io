@@ -1,0 +1,443 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thú len TỐT TOY – đặt hàng</title>
+<meta name="description" content="180 mẫu thú len in 3D, cao ~6 cm. Chọn mẫu, nhập số lượng và gửi đơn – shop gọi/nhắn Zalo báo giá.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://d-mak7.github.io/tottoy/">
+<meta property="og:title" content="Thú len TỐT TOY – đặt hàng">
+<meta property="og:description" content="180 mẫu thú len in 3D, cao ~6 cm. Chọn mẫu, nhập số lượng và gửi đơn.">
+<meta property="og:image" content="https://d-mak7.github.io/tottoy/anh/3234203.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* Layout: lưới thẻ SP kiểu kệ hàng, thanh lọc dính trên, thanh giỏ dính dưới; giỏ mở thành ngăn kéo đặt hàng */
+:root{
+  --bg:#f3f6f5; --surface:#ffffff; --line:#dbe3e1; --fg:#1b2a28; --muted:#5d6f6c;
+  --accent:#0e7c6b; --accent-fg:#ffffff; --accent-soft:#dff1ec; --yarn:#c8463d; --warn-bg:#fff3e0; --warn-fg:#8a4b00;
+  --f-display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif; --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111917; --surface:#1a2523; --line:#2c3b38; --fg:#e7efed; --muted:#9db0ac;
+  --accent:#3fbfa6; --accent-fg:#0b1513; --accent-soft:#1d3a34; --yarn:#ff7a6e; --warn-bg:#3a2a14; --warn-fg:#ffd08a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111917; --surface:#1a2523; --line:#2c3b38; --fg:#e7efed; --muted:#9db0ac;
+  --accent:#3fbfa6; --accent-fg:#0b1513; --accent-soft:#1d3a34; --yarn:#ff7a6e; --warn-bg:#3a2a14; --warn-fg:#ffd08a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:20px 8px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 span{color:var(--yarn)}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:8px;padding-block:10px}
+#q{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;font:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chip small{opacity:.7;font-variant-numeric:tabular-nums}
+main{padding-block:16px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--accent-soft)}
+.cb{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-weight:600;font-size:14px;line-height:1.3;min-height:2.6em}
+.meta{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--yarn)}
+.qty{display:flex;align-items:center;gap:4px;margin-top:auto}
+.qty button{width:34px;height:34px;flex:none;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:18px;line-height:1;cursor:pointer}
+.qty input{width:100%;min-width:0;height:34px;text-align:center;font:inherit;font-weight:600;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.note{font:inherit;font-size:13px;width:100%;padding:6px 8px;border:1px dashed var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.nojs{background:var(--warn-bg);color:var(--warn-fg);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px}
+.code{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cart{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.cart .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.cart .sum{flex:1;min-width:0}
+.cart b{font-family:var(--f-display);font-size:20px;font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:600;padding:11px 18px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(10,20,18,.45);display:flex;justify-content:center;align-items:flex-end}
+.panel{background:var(--surface);color:var(--fg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.panel h2{font-family:var(--f-display);font-size:24px;margin:0 0 4px}
+.lines{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--line)}
+.lines li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lines img{width:56px;height:42px;border-radius:8px;object-fit:contain;background:var(--accent-soft);flex:none}
+.lines .t{flex:1;min-width:0}
+.lines .t small{display:block;color:var(--muted)}
+.lines .n{font-weight:600;font-variant-numeric:tabular-nums}
+form.f{display:grid;gap:10px}
+label.l{display:grid;gap:4px;font-size:13px;font-weight:500}
+label.l input,label.l textarea{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.err{color:var(--yarn);font-size:13px;min-height:1.2em}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1}
+pre.msg{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 var(--f-body);max-height:260px;overflow:auto}
+.zalo{background:var(--accent-soft);border-radius:10px;padding:12px;margin:12px 0}
+.zalo .num{font-family:var(--f-display);font-size:24px;font-weight:700;user-select:all;font-variant-numeric:tabular-nums}
+.steps{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+/* sổ đơn của chủ */
+#owner{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
+#owner h2{font-family:var(--f-display);font-size:24px;margin:0}
+.ord{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:4px}
+.ord.done{opacity:.6}
+.ords{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:12px}
+.ord pre{margin:0;white-space:pre-wrap;font:13px/1.45 var(--f-body);color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn-fg)}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qty button{width:30px}}
+</style>
+
+<header class="top wrap">
+  <div class="brand"><h1>Thú len <span>TỐT TOY</span></h1></div>
+  <p class="sub">Thú và nhân vật in 3D vân móc len, cao khoảng 6 cm. Chọn mẫu, nhập số lượng, rồi bấm <b>Đặt hàng</b>. Đơn gửi thẳng về shop, shop gọi hoặc nhắn Zalo để báo giá và xác nhận.</p>
+</header>
+
+<div class="bar" id="topBar" hidden><div class="wrap">
+  <input id="q" type="search" placeholder="Tìm mẫu: mèo, capybara, Noel…" aria-label="Tìm mẫu">
+  <div class="chips" id="chips" role="toolbar" aria-label="Lọc theo nhóm"></div>
+</div></div>
+
+<main class="wrap">
+  <p class="nojs" id="nojs"><b>Cách đặt khi không bấm được nút:</b> xem mẫu bên dưới, rồi nhắn Zalo <b>TỐT TOY 0388 846 032</b> gồm tên mẫu, số lượng, màu, họ tên, số điện thoại, địa chỉ. Muốn chọn số lượng ngay trên trang thì mở file này bằng Safari hoặc Chrome.</p>
+  <div class="grid" id="grid"><article class="card"><img data-id="3234203" src="anh/3234203.jpg" alt="Chó Rottweiler" width="480" height="360"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Rottweiler</div><div class="code">Mã 3234203</div></div></article>
+<article class="card"><img data-id="3222987" src="anh/3222987.jpg" alt="Chó Beagle" width="480" height="360"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Beagle</div><div class="code">Mã 3222987</div></div></article>
+<article class="card"><img data-id="3195945" src="anh/3195945.jpg" alt="Chó Greyhound" width="480" height="360"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Greyhound</div><div class="code">Mã 3195945</div></div></article>
+<article class="card"><img data-id="3171479" src="anh/3171479.jpg" alt="Chó Cavalier" width="480" height="360"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Cavalier</div><div class="code">Mã 3171479</div></div></article>
+<article class="card"><img data-id="3151606" src="anh/3151606.jpg" alt="Chó Westie" width="480" height="360"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Westie</div><div class="code">Mã 3151606</div></div></article>
+<article class="card"><img data-id="3131913" src="anh/3131913.jpg" alt="Chó Poodle" width="480" height="360"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Poodle</div><div class="code">Mã 3131913</div></div></article>
+<article class="card"><img data-id="3116582" src="anh/3116582.jpg" alt="Chó Cocker" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Cocker</div><div class="code">Mã 3116582</div></div></article>
+<article class="card"><img data-id="3104762" src="anh/3104762.jpg" alt="Chó Bichon" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Bichon</div><div class="code">Mã 3104762</div></div></article>
+<article class="card"><img data-id="3072674" src="anh/3072674.jpg" alt="Chó Corgi" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Corgi</div><div class="code">Mã 3072674</div></div></article>
+<article class="card"><img data-id="3049969" src="anh/3049969.jpg" alt="Chó Becgie" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Becgie</div><div class="code">Mã 3049969</div></div></article>
+<article class="card"><img data-id="3037831" src="anh/3037831.jpg" alt="Chó Border Collie" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Border Collie</div><div class="code">Mã 3037831</div></div></article>
+<article class="card"><img data-id="3022820" src="anh/3022820.jpg" alt="Chó Lạp xưởng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Lạp xưởng</div><div class="code">Mã 3022820</div></div></article>
+<article class="card"><img data-id="3006420" src="anh/3006420.jpg" alt="Chó Golden" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Golden</div><div class="code">Mã 3006420</div></div></article>
+<article class="card"><img data-id="2998358" src="anh/2998358.jpg" alt="Chó Chihuahua" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Chihuahua</div><div class="code">Mã 2998358</div></div></article>
+<article class="card"><img data-id="2990447" src="anh/2990447.jpg" alt="Ngỗng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Ngỗng</div><div class="code">Mã 2990447</div></div></article>
+<article class="card"><img data-id="2975048" src="anh/2975048.jpg" alt="Chuột cống" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chuột cống</div><div class="code">Mã 2975048</div></div></article>
+<article class="card"><img data-id="2833463" src="anh/2833463.jpg" alt="Chó Bull Pháp" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó Bull Pháp</div><div class="code">Mã 2833463</div></div></article>
+<article class="card"><img data-id="2491045" src="anh/2491045.jpg" alt="Capybara" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Capybara</div><div class="code">Mã 2491045</div></div></article>
+<article class="card"><img data-id="2474104" src="anh/2474104.jpg" alt="Lừa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Lừa</div><div class="code">Mã 2474104</div></div></article>
+<article class="card"><img data-id="2401028" src="anh/2401028.jpg" alt="Bò lông dài" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Bò lông dài</div><div class="code">Mã 2401028</div></div></article>
+<article class="card"><img data-id="2172989" src="anh/2172989.jpg" alt="Cừu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Cừu</div><div class="code">Mã 2172989</div></div></article>
+<article class="card"><img data-id="1958026" src="anh/1958026.jpg" alt="Gà tây" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Gà tây</div><div class="code">Mã 1958026</div></div></article>
+<article class="card"><img data-id="1735679" src="anh/1735679.jpg" alt="Dê" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Dê</div><div class="code">Mã 1735679</div></div></article>
+<article class="card"><img data-id="1549806" src="anh/1549806.jpg" alt="Ngựa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Ngựa</div><div class="code">Mã 1549806</div></div></article>
+<article class="card"><img data-id="1313029" src="anh/1313029.jpg" alt="Chuột" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chuột</div><div class="code">Mã 1313029</div></div></article>
+<article class="card"><img data-id="1287315" src="anh/1287315.jpg" alt="Bò sữa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Bò sữa</div><div class="code">Mã 1287315</div></div></article>
+<article class="card"><img data-id="1284087" src="anh/1284087.jpg" alt="Chuột lang" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chuột lang</div><div class="code">Mã 1284087</div></div></article>
+<article class="card"><img data-id="1239794" src="anh/1239794.jpg" alt="Lạc đà Alpaca" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Lạc đà Alpaca</div><div class="code">Mã 1239794</div></div></article>
+<article class="card"><img data-id="1216053" src="anh/1216053.jpg" alt="Gà con" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Gà con</div><div class="code">Mã 1216053</div></div></article>
+<article class="card"><img data-id="1102628" src="anh/1102628.jpg" alt="Chó" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Chó</div><div class="code">Mã 1102628</div></div></article>
+<article class="card"><img data-id="1085872" src="anh/1085872.jpg" alt="Mèo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Mèo</div><div class="code">Mã 1085872</div></div></article>
+<article class="card"><img data-id="1080185" src="anh/1080185.jpg" alt="Heo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Heo</div><div class="code">Mã 1080185</div></div></article>
+<article class="card"><img data-id="1075593" src="anh/1075593.jpg" alt="Hamster" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Hamster</div><div class="code">Mã 1075593</div></div></article>
+<article class="card"><img data-id="1017964" src="anh/1017964.jpg" alt="Vịt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Thú nuôi</div><div class="name">Vịt</div><div class="code">Mã 1017964</div></div></article>
+<article class="card"><img data-id="3265013" src="anh/3265013.jpg" alt="Chồn Opossum" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Chồn Opossum</div><div class="code">Mã 3265013</div></div></article>
+<article class="card"><img data-id="2922713" src="anh/2922713.jpg" alt="Tắc kè hoa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Tắc kè hoa</div><div class="code">Mã 2922713</div></div></article>
+<article class="card"><img data-id="2866389" src="anh/2866389.jpg" alt="Lửng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Lửng</div><div class="code">Mã 2866389</div></div></article>
+<article class="card"><img data-id="2854305" src="anh/2854305.jpg" alt="Báo đen" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Báo đen</div><div class="code">Mã 2854305</div></div></article>
+<article class="card"><img data-id="2755850" src="anh/2755850.jpg" alt="Lười" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Lười</div><div class="code">Mã 2755850</div></div></article>
+<article class="card"><img data-id="2688316" src="anh/2688316.jpg" alt="Ếch" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Ếch</div><div class="code">Mã 2688316</div></div></article>
+<article class="card"><img data-id="2683035" src="anh/2683035.jpg" alt="Cầy Meerkat" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Cầy Meerkat</div><div class="code">Mã 2683035</div></div></article>
+<article class="card"><img data-id="2661730" src="anh/2661730.jpg" alt="Nhím" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Nhím</div><div class="code">Mã 2661730</div></div></article>
+<article class="card"><img data-id="2655562" src="anh/2655562.jpg" alt="Lạc đà" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Lạc đà</div><div class="code">Mã 2655562</div></div></article>
+<article class="card"><img data-id="2633911" src="anh/2633911.jpg" alt="Hổ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Hổ</div><div class="code">Mã 2633911</div></div></article>
+<article class="card"><img data-id="2616755" src="anh/2616755.jpg" alt="Heo rừng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Heo rừng</div><div class="code">Mã 2616755</div></div></article>
+<article class="card"><img data-id="2193319" src="anh/2193319.jpg" alt="Khủng long Stego" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Khủng long Stego</div><div class="code">Mã 2193319</div></div></article>
+<article class="card"><img data-id="2069471" src="anh/2069471.jpg" alt="Gấu Bắc cực con" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Gấu Bắc cực con</div><div class="code">Mã 2069471</div></div></article>
+<article class="card"><img data-id="1934054" src="anh/1934054.jpg" alt="Hải ly" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Hải ly</div><div class="code">Mã 1934054</div></div></article>
+<article class="card"><img data-id="1721020" src="anh/1721020.jpg" alt="Khỉ đột" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Khỉ đột</div><div class="code">Mã 1721020</div></div></article>
+<article class="card"><img data-id="1660186" src="anh/1660186.jpg" alt="Khủng long T-Rex" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Khủng long T-Rex</div><div class="code">Mã 1660186</div></div></article>
+<article class="card"><img data-id="1580245" src="anh/1580245.jpg" alt="Gấu mèo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Gấu mèo</div><div class="code">Mã 1580245</div></div></article>
+<article class="card"><img data-id="1544164" src="anh/1544164.jpg" alt="Sư tử" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Sư tử</div><div class="code">Mã 1544164</div></div></article>
+<article class="card"><img data-id="1492010" src="anh/1492010.jpg" alt="Sói" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Sói</div><div class="code">Mã 1492010</div></div></article>
+<article class="card"><img data-id="1448999" src="anh/1448999.jpg" alt="Khủng long 3 sừng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Khủng long 3 sừng</div><div class="code">Mã 1448999</div></div></article>
+<article class="card"><img data-id="1428851" src="anh/1428851.jpg" alt="Chuột túi" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Chuột túi</div><div class="code">Mã 1428851</div></div></article>
+<article class="card"><img data-id="1382855" src="anh/1382855.jpg" alt="Gấu trúc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Gấu trúc</div><div class="code">Mã 1382855</div></div></article>
+<article class="card"><img data-id="1355756" src="anh/1355756.jpg" alt="Khỉ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Khỉ</div><div class="code">Mã 1355756</div></div></article>
+<article class="card"><img data-id="1319468" src="anh/1319468.jpg" alt="Rồng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Rồng</div><div class="code">Mã 1319468</div></div></article>
+<article class="card"><img data-id="1257745" src="anh/1257745.jpg" alt="Nai sừng tấm" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Nai sừng tấm</div><div class="code">Mã 1257745</div></div></article>
+<article class="card"><img data-id="1205637" src="anh/1205637.jpg" alt="Kỳ lân" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Kỳ lân</div><div class="code">Mã 1205637</div></div></article>
+<article class="card"><img data-id="1184375" src="anh/1184375.jpg" alt="Cáo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Cáo</div><div class="code">Mã 1184375</div></div></article>
+<article class="card"><img data-id="1157708" src="anh/1157708.jpg" alt="Hươu cao cổ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Hươu cao cổ</div><div class="code">Mã 1157708</div></div></article>
+<article class="card"><img data-id="1115047" src="anh/1115047.jpg" alt="Sóc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Sóc</div><div class="code">Mã 1115047</div></div></article>
+<article class="card"><img data-id="1096909" src="anh/1096909.jpg" alt="Cá sấu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Cá sấu</div><div class="code">Mã 1096909</div></div></article>
+<article class="card"><img data-id="1067674" src="anh/1067674.jpg" alt="Gấu Bắc cực" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Gấu Bắc cực</div><div class="code">Mã 1067674</div></div></article>
+<article class="card"><img data-id="1060702" src="anh/1060702.jpg" alt="Voi" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Voi</div><div class="code">Mã 1060702</div></div></article>
+<article class="card"><img data-id="1048481" src="anh/1048481.jpg" alt="Tê giác" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Tê giác</div><div class="code">Mã 1048481</div></div></article>
+<article class="card"><img data-id="1044735" src="anh/1044735.jpg" alt="Ếch 2" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Ếch 2</div><div class="code">Mã 1044735</div></div></article>
+<article class="card"><img data-id="1040315" src="anh/1040315.jpg" alt="Rắn" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Rắn</div><div class="code">Mã 1040315</div></div></article>
+<article class="card"><img data-id="1015437" src="anh/1015437.jpg" alt="Gấu Koala" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Gấu Koala</div><div class="code">Mã 1015437</div></div></article>
+<article class="card"><img data-id="1008415" src="anh/1008415.jpg" alt="Hà mã" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Hoang dã</div><div class="name">Hà mã</div><div class="code">Mã 1008415</div></div></article>
+<article class="card"><img data-id="2954733" src="anh/2954733.jpg" alt="Chim cánh cụt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Chim cánh cụt</div><div class="code">Mã 2954733</div></div></article>
+<article class="card"><img data-id="2896691" src="anh/2896691.jpg" alt="Cá ngựa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Cá ngựa</div><div class="code">Mã 2896691</div></div></article>
+<article class="card"><img data-id="2880087" src="anh/2880087.jpg" alt="Cua" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Cua</div><div class="code">Mã 2880087</div></div></article>
+<article class="card"><img data-id="2729331" src="anh/2729331.jpg" alt="Rái cá" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Rái cá</div><div class="code">Mã 2729331</div></div></article>
+<article class="card"><img data-id="2716169" src="anh/2716169.jpg" alt="Cá" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Cá</div><div class="code">Mã 2716169</div></div></article>
+<article class="card"><img data-id="1622690" src="anh/1622690.jpg" alt="Kỳ lân biển" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Kỳ lân biển</div><div class="code">Mã 1622690</div></div></article>
+<article class="card"><img data-id="1374179" src="anh/1374179.jpg" alt="Cá voi" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Cá voi</div><div class="code">Mã 1374179</div></div></article>
+<article class="card"><img data-id="1333059" src="anh/1333059.jpg" alt="Cá mập" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Cá mập</div><div class="code">Mã 1333059</div></div></article>
+<article class="card"><img data-id="1305306" src="anh/1305306.jpg" alt="Thú mỏ vịt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Thú mỏ vịt</div><div class="code">Mã 1305306</div></div></article>
+<article class="card"><img data-id="1262519" src="anh/1262519.jpg" alt="Kỳ giông Axolotl" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Kỳ giông Axolotl</div><div class="code">Mã 1262519</div></div></article>
+<article class="card"><img data-id="1244410" src="anh/1244410.jpg" alt="Rùa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Rùa</div><div class="code">Mã 1244410</div></div></article>
+<article class="card"><img data-id="1227326" src="anh/1227326.jpg" alt="Cá heo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Cá heo</div><div class="code">Mã 1227326</div></div></article>
+<article class="card"><img data-id="1108485" src="anh/1108485.jpg" alt="Hải cẩu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Hải cẩu</div><div class="code">Mã 1108485</div></div></article>
+<article class="card"><img data-id="1100449" src="anh/1100449.jpg" alt="Bạch tuộc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Dưới nước</div><div class="name">Bạch tuộc</div><div class="code">Mã 1100449</div></div></article>
+<article class="card"><img data-id="2837268" src="anh/2837268.jpg" alt="Đại bàng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Đại bàng</div><div class="code">Mã 2837268</div></div></article>
+<article class="card"><img data-id="2817225" src="anh/2817225.jpg" alt="Bướm" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Bướm</div><div class="code">Mã 2817225</div></div></article>
+<article class="card"><img data-id="2808129" src="anh/2808129.jpg" alt="Quạ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Quạ</div><div class="code">Mã 2808129</div></div></article>
+<article class="card"><img data-id="2777494" src="anh/2777494.jpg" alt="Thiên nga" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Thiên nga</div><div class="code">Mã 2777494</div></div></article>
+<article class="card"><img data-id="2602732" src="anh/2602732.jpg" alt="Chim Robin" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Chim Robin</div><div class="code">Mã 2602732</div></div></article>
+<article class="card"><img data-id="2442310" src="anh/2442310.jpg" alt="Bọ rùa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Bọ rùa</div><div class="code">Mã 2442310</div></div></article>
+<article class="card"><img data-id="2216866" src="anh/2216866.jpg" alt="Ong" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Ong</div><div class="code">Mã 2216866</div></div></article>
+<article class="card"><img data-id="2150444" src="anh/2150444.jpg" alt="Chim Hồng y" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Chim Hồng y</div><div class="code">Mã 2150444</div></div></article>
+<article class="card"><img data-id="2138973" src="anh/2138973.jpg" alt="Vẹt Macaw" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Vẹt Macaw</div><div class="code">Mã 2138973</div></div></article>
+<article class="card"><img data-id="1950089" src="anh/1950089.jpg" alt="Hồng hạc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Hồng hạc</div><div class="code">Mã 1950089</div></div></article>
+<article class="card"><img data-id="1364635" src="anh/1364635.jpg" alt="Cú" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Cú</div><div class="code">Mã 1364635</div></div></article>
+<article class="card"><img data-id="1187250" src="anh/1187250.jpg" alt="Vẹt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Bay</div><div class="name">Vẹt</div><div class="code">Mã 1187250</div></div></article>
+<article class="card"><img data-id="2943430" src="anh/2943430.jpg" alt="Gấu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Gấu</div><div class="code">Mã 2943430</div></div></article>
+<article class="card"><img data-id="2930831" src="anh/2930831.jpg" alt="Hải cẩu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Hải cẩu</div><div class="code">Mã 2930831</div></div></article>
+<article class="card"><img data-id="2702620" src="anh/2702620.jpg" alt="Cá heo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Cá heo</div><div class="code">Mã 2702620</div></div></article>
+<article class="card"><img data-id="2427705" src="anh/2427705.jpg" alt="Thỏ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Thỏ</div><div class="code">Mã 2427705</div></div></article>
+<article class="card"><img data-id="2388221" src="anh/2388221.jpg" alt="Rái cá ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Rái cá ôm tim</div><div class="code">Mã 2388221</div></div></article>
+<article class="card"><img data-id="2026621" src="anh/2026621.jpg" alt="Tuần lộc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Tuần lộc</div><div class="code">Mã 2026621</div></div></article>
+<article class="card"><img data-id="1923531" src="anh/1923531.jpg" alt="Axolotl" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Axolotl</div><div class="code">Mã 1923531</div></div></article>
+<article class="card"><img data-id="1900222" src="anh/1900222.jpg" alt="Nhện" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Nhện</div><div class="code">Mã 1900222</div></div></article>
+<article class="card"><img data-id="1690296" src="anh/1690296.jpg" alt="Capybara" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Capybara</div><div class="code">Mã 1690296</div></div></article>
+<article class="card"><img data-id="1678157" src="anh/1678157.jpg" alt="Gấu trúc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Gấu trúc</div><div class="code">Mã 1678157</div></div></article>
+<article class="card"><img data-id="1631784" src="anh/1631784.jpg" alt="Cá mập" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Cá mập</div><div class="code">Mã 1631784</div></div></article>
+<article class="card"><img data-id="1608221" src="anh/1608221.jpg" alt="Cá sấu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Cá sấu</div><div class="code">Mã 1608221</div></div></article>
+<article class="card"><img data-id="1566886" src="anh/1566886.jpg" alt="Hà mã" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Hà mã</div><div class="code">Mã 1566886</div></div></article>
+<article class="card"><img data-id="1535514" src="anh/1535514.jpg" alt="Cáo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Cáo</div><div class="code">Mã 1535514</div></div></article>
+<article class="card"><img data-id="1517934" src="anh/1517934.jpg" alt="Chó" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Chó</div><div class="code">Mã 1517934</div></div></article>
+<article class="card"><img data-id="1419327" src="anh/1419327.jpg" alt="Voi móc khóa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Voi móc khóa</div><div class="code">Mã 1419327</div></div></article>
+<article class="card"><img data-id="1397464" src="anh/1397464.jpg" alt="Mèo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Mèo</div><div class="code">Mã 1397464</div></div></article>
+<article class="card"><img data-id="1377643" src="anh/1377643.jpg" alt="Heo móc khóa" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Khớp nối (Flexi)</div><div class="name">Heo móc khóa</div><div class="code">Mã 1377643</div></div></article>
+<article class="card"><img data-id="2130493" src="anh/2130493.jpg" alt="Chim cánh cụt mũ Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel</div><div class="name">Chim cánh cụt mũ Noel</div><div class="code">Mã 2130493</div></div></article>
+<article class="card"><img data-id="2092355" src="anh/2092355.jpg" alt="Hà mã mũ Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel</div><div class="name">Hà mã mũ Noel</div><div class="code">Mã 2092355</div></div></article>
+<article class="card"><img data-id="2083719" src="anh/2083719.jpg" alt="Chó mũ Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel</div><div class="name">Chó mũ Noel</div><div class="code">Mã 2083719</div></div></article>
+<article class="card"><img data-id="2040289" src="anh/2040289.jpg" alt="Mèo mũ Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel</div><div class="name">Mèo mũ Noel</div><div class="code">Mã 2040289</div></div></article>
+<article class="card"><img data-id="1999190" src="anh/1999190.jpg" alt="Gấu Bắc cực mũ Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel</div><div class="name">Gấu Bắc cực mũ Noel</div><div class="code">Mã 1999190</div></div></article>
+<article class="card"><img data-id="1968949" src="anh/1968949.jpg" alt="Tuần lộc" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel</div><div class="name">Tuần lộc</div><div class="code">Mã 1968949</div></div></article>
+<article class="card"><img data-id="3702011" src="anh/3702011.jpg" alt="Yêu tinh Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Yêu tinh Noel</div><div class="code">Mã 3702011</div></div></article>
+<article class="card"><img data-id="2119518" src="anh/2119518.jpg" alt="Thần lùn Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Thần lùn Noel</div><div class="code">Mã 2119518</div></div></article>
+<article class="card"><img data-id="3649928" src="anh/3649928.jpg" alt="Chúa Giê-su" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Chúa Giê-su</div><div class="code">Mã 3649928</div></div></article>
+<article class="card"><img data-id="3603864" src="anh/3603864.jpg" alt="Hộp quà Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">đồ vật</span></div><div class="name">Hộp quà Noel</div><div class="code">Mã 3603864</div></div></article>
+<article class="card"><img data-id="3563924" src="anh/3563924.jpg" alt="Thiên thần" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Thiên thần</div><div class="code">Mã 3563924</div></div></article>
+<article class="card"><img data-id="3523609" src="anh/3523609.jpg" alt="Bà già Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Bà già Noel</div><div class="code">Mã 3523609</div></div></article>
+<article class="card"><img data-id="2103225" src="anh/2103225.jpg" alt="Ông già Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Ông già Noel</div><div class="code">Mã 2103225</div></div></article>
+<article class="card"><img data-id="2064230" src="anh/2064230.jpg" alt="Bánh gừng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Bánh gừng</div><div class="code">Mã 2064230</div></div></article>
+<article class="card"><img data-id="2051567" src="anh/2051567.jpg" alt="Mũ Noel nhỏ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">đồ vật</span></div><div class="name">Mũ Noel nhỏ</div><div class="code">Mã 2051567</div></div></article>
+<article class="card"><img data-id="2032176" src="anh/2032176.jpg" alt="Hộp quả châu Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">đồ vật</span></div><div class="name">Hộp quả châu Noel</div><div class="code">Mã 2032176</div></div></article>
+<article class="card"><img data-id="2007583" src="anh/2007583.jpg" alt="Cây thông Noel" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">đồ vật</span></div><div class="name">Cây thông Noel</div><div class="code">Mã 2007583</div></div></article>
+<article class="card"><img data-id="1984520" src="anh/1984520.jpg" alt="Người tuyết" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Noel · <span class="tag">nhân vật</span></div><div class="name">Người tuyết</div><div class="code">Mã 1984520</div></div></article>
+<article class="card"><img data-id="3406702" src="anh/3406702.jpg" alt="Chó trong bí ngô" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Chó trong bí ngô</div><div class="code">Mã 3406702</div></div></article>
+<article class="card"><img data-id="3392737" src="anh/3392737.jpg" alt="Mèo trong bí ngô" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Mèo trong bí ngô</div><div class="code">Mã 3392737</div></div></article>
+<article class="card"><img data-id="3309958" src="anh/3309958.jpg" alt="Dơi" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Dơi</div><div class="code">Mã 3309958</div></div></article>
+<article class="card"><img data-id="3243295" src="anh/3243295.jpg" alt="Mèo đen" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Mèo đen</div><div class="code">Mã 3243295</div></div></article>
+<article class="card"><img data-id="1893866" src="anh/1893866.jpg" alt="Mèo bí ngô" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Mèo bí ngô</div><div class="code">Mã 1893866</div></div></article>
+<article class="card"><img data-id="1793688" src="anh/1793688.jpg" alt="Ốc sên bí ngô" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Ốc sên bí ngô</div><div class="code">Mã 1793688</div></div></article>
+<article class="card"><img data-id="1778778" src="anh/1778778.jpg" alt="Chó ma" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Chó ma</div><div class="code">Mã 1778778</div></div></article>
+<article class="card"><img data-id="1757860" src="anh/1757860.jpg" alt="Dơi 2" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Dơi 2</div><div class="code">Mã 1757860</div></div></article>
+<article class="card"><img data-id="1750644" src="anh/1750644.jpg" alt="Mèo ma" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween</div><div class="name">Mèo ma</div><div class="code">Mã 1750644</div></div></article>
+<article class="card"><img data-id="3471602" src="anh/3471602.jpg" alt="Frankenstein" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Frankenstein</div><div class="code">Mã 3471602</div></div></article>
+<article class="card"><img data-id="3419904" src="anh/3419904.jpg" alt="Ma cầm bảng Boo" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma cầm bảng Boo</div><div class="code">Mã 3419904</div></div></article>
+<article class="card"><img data-id="3380360" src="anh/3380360.jpg" alt="Ma trong bí ngô" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma trong bí ngô</div><div class="code">Mã 3380360</div></div></article>
+<article class="card"><img data-id="3359248" src="anh/3359248.jpg" alt="Ma phù thủy" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma phù thủy</div><div class="code">Mã 3359248</div></div></article>
+<article class="card"><img data-id="3333232" src="anh/3333232.jpg" alt="Bí ngô mặt cười" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Bí ngô mặt cười</div><div class="code">Mã 3333232</div></div></article>
+<article class="card"><img data-id="3291875" src="anh/3291875.jpg" alt="Ma dễ thương" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma dễ thương</div><div class="code">Mã 3291875</div></div></article>
+<article class="card"><img data-id="3279224" src="anh/3279224.jpg" alt="Ma bí ngô" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma bí ngô</div><div class="code">Mã 3279224</div></div></article>
+<article class="card"><img data-id="1874565" src="anh/1874565.jpg" alt="Thần chết ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Thần chết ôm tim</div><div class="code">Mã 1874565</div></div></article>
+<article class="card"><img data-id="1858202" src="anh/1858202.jpg" alt="Bí ngô dễ thương" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Bí ngô dễ thương</div><div class="code">Mã 1858202</div></div></article>
+<article class="card"><img data-id="1842263" src="anh/1842263.jpg" alt="Thần chết" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Thần chết</div><div class="code">Mã 1842263</div></div></article>
+<article class="card"><img data-id="1818260" src="anh/1818260.jpg" alt="Ma ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma ôm tim</div><div class="code">Mã 1818260</div></div></article>
+<article class="card"><img data-id="1785486" src="anh/1785486.jpg" alt="Bí ngô mặt cười 2" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Bí ngô mặt cười 2</div><div class="code">Mã 1785486</div></div></article>
+<article class="card"><img data-id="1741531" src="anh/1741531.jpg" alt="Ma Halloween" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">nhân vật</span></div><div class="name">Ma Halloween</div><div class="code">Mã 1741531</div></div></article>
+<article class="card"><img data-id="1832542" src="anh/1832542.jpg" alt="Móc khóa đầu lâu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Halloween · <span class="tag">đồ vật</span></div><div class="name">Móc khóa đầu lâu</div><div class="code">Mã 1832542</div></div></article>
+<article class="card"><img data-id="2363413" src="anh/2363413.jpg" alt="Voi thổi tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Voi thổi tim</div><div class="code">Mã 2363413</div></div></article>
+<article class="card"><img data-id="2349327" src="anh/2349327.jpg" alt="Mèo bóng tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Mèo bóng tim</div><div class="code">Mã 2349327</div></div></article>
+<article class="card"><img data-id="2310607" src="anh/2310607.jpg" alt="Chó ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Chó ôm tim</div><div class="code">Mã 2310607</div></div></article>
+<article class="card"><img data-id="2286979" src="anh/2286979.jpg" alt="Mèo ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Mèo ôm tim</div><div class="code">Mã 2286979</div></div></article>
+<article class="card"><img data-id="2273459" src="anh/2273459.jpg" alt="Rái cá ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Rái cá ôm tim</div><div class="code">Mã 2273459</div></div></article>
+<article class="card"><img data-id="2244400" src="anh/2244400.jpg" alt="Ốc sên" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Ốc sên</div><div class="code">Mã 2244400</div></div></article>
+<article class="card"><img data-id="1013106" src="anh/1013106.jpg" alt="Chim cánh cụt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Chim cánh cụt</div><div class="code">Mã 1013106</div></div></article>
+<article class="card"><img data-id="1005519" src="anh/1005519.jpg" alt="Gấu Teddy" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine</div><div class="name">Gấu Teddy</div><div class="code">Mã 1005519</div></div></article>
+<article class="card"><img data-id="2378656" src="anh/2378656.jpg" alt="Bé tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine · <span class="tag">nhân vật</span></div><div class="name">Bé tim</div><div class="code">Mã 2378656</div></div></article>
+<article class="card"><img data-id="2329301" src="anh/2329301.jpg" alt="Hoa hồng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine · <span class="tag">đồ vật</span></div><div class="name">Hoa hồng</div><div class="code">Mã 2329301</div></div></article>
+<article class="card"><img data-id="1033958" src="anh/1033958.jpg" alt="Chậu cây tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine · <span class="tag">đồ vật</span></div><div class="name">Chậu cây tim</div><div class="code">Mã 1033958</div></div></article>
+<article class="card"><img data-id="1018349" src="anh/1018349.jpg" alt="Móc khóa tim 2 mặt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Valentine · <span class="tag">đồ vật</span></div><div class="name">Móc khóa tim 2 mặt</div><div class="code">Mã 1018349</div></div></article>
+<article class="card"><img data-id="2579958" src="anh/2579958.jpg" alt="Thỏ ôm cà rốt" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh</div><div class="name">Thỏ ôm cà rốt</div><div class="code">Mã 2579958</div></div></article>
+<article class="card"><img data-id="2550143" src="anh/2550143.jpg" alt="Thỏ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh</div><div class="name">Thỏ</div><div class="code">Mã 2550143</div></div></article>
+<article class="card"><img data-id="2531281" src="anh/2531281.jpg" alt="Gà nở" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh</div><div class="name">Gà nở</div><div class="code">Mã 2531281</div></div></article>
+<article class="card"><img data-id="2517145" src="anh/2517145.jpg" alt="Thỏ ôm tim" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh</div><div class="name">Thỏ ôm tim</div><div class="code">Mã 2517145</div></div></article>
+<article class="card"><img data-id="2509337" src="anh/2509337.jpg" alt="Thỏ ôm trứng" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh</div><div class="name">Thỏ ôm trứng</div><div class="code">Mã 2509337</div></div></article>
+<article class="card"><img data-id="992786" src="anh/992786.jpg" alt="Thỏ Phục sinh" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh</div><div class="name">Thỏ Phục sinh</div><div class="code">Mã 992786</div></div></article>
+<article class="card"><img data-id="1208924" src="anh/1208924.jpg" alt="Hộp trứng tai thỏ" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Phục sinh · <span class="tag">đồ vật</span></div><div class="name">Hộp trứng tai thỏ</div><div class="code">Mã 1208924</div></div></article>
+<article class="card"><img data-id="3483030" src="anh/3483030.jpg" alt="Lá phong" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Đồ vật · <span class="tag">đồ vật</span></div><div class="name">Lá phong</div><div class="code">Mã 3483030</div></div></article>
+<article class="card"><img data-id="3443056" src="anh/3443056.jpg" alt="Hạt sồi" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Đồ vật · <span class="tag">đồ vật</span></div><div class="name">Hạt sồi</div><div class="code">Mã 3443056</div></div></article>
+<article class="card"><img data-id="2450492" src="anh/2450492.jpg" alt="Móc khóa cỏ 4 lá" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Đồ vật · <span class="tag">đồ vật</span></div><div class="name">Móc khóa cỏ 4 lá</div><div class="code">Mã 2450492</div></div></article>
+<article class="card"><img data-id="995991" src="anh/995991.jpg" alt="Đế nến" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Đồ vật · <span class="tag">đồ vật</span></div><div class="name">Đế nến</div><div class="code">Mã 995991</div></div></article>
+<article class="card"><img data-id="992197" src="anh/992197.jpg" alt="Bình hoa Bắc Âu" width="480" height="360" loading="lazy"><div class="cb"><div class="meta">Đồ vật · <span class="tag">đồ vật</span></div><div class="name">Bình hoa Bắc Âu</div><div class="code">Mã 992197</div></div></article></div>
+</main>
+
+<div class="cart" id="cartBar" hidden><div class="wrap">
+  <div class="sum"><b id="cCount">0</b> con · <span id="cKinds">0 mẫu</span></div>
+  <button class="btn ghost" id="clearBtn" type="button" hidden>Xóa hết</button>
+  <button class="btn" id="openBtn" type="button" disabled>Đặt hàng</button>
+</div></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div id="step1">
+      <h2 id="shTitle">Đơn của bạn</h2>
+      <ul class="lines" id="lines"></ul>
+      <form class="f" id="form" novalidate>
+        <label class="l">Họ tên<input id="fName" autocomplete="name" required></label>
+        <label class="l">Số điện thoại<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label class="l">Địa chỉ nhận hàng<textarea id="fAddr" rows="2" autocomplete="street-address" required></textarea></label>
+        <label class="l">Ghi chú cho shop (không bắt buộc)<textarea id="fNote" rows="2"></textarea></label>
+        <input id="fWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <p class="err" id="fErr"></p>
+        <div class="row"><button class="btn ghost" type="button" id="backBtn">Chọn thêm</button><button class="btn" type="submit" id="sendBtn">Gửi đơn</button></div>
+      </form>
+    </div>
+    <div id="step2" hidden>
+      <h2>Đã gửi đơn <span id="okMa"></span></h2>
+      <p>Cảm ơn bạn. Shop đã nhận đơn và sẽ gọi hoặc nhắn Zalo theo số bạn để lại để báo giá, xác nhận.</p>
+      <pre class="msg" id="msg"></pre>
+      <div class="zalo">
+        <div>Cần hỏi thêm? Zalo TỐT TOY</div>
+        <div class="num">0388 846 032</div>
+        <a class="btn ghost" href="https://zalo.me/0388846032" target="_blank" rel="noopener" style="margin-top:8px">Mở Zalo TỐT TOY</a>
+      </div>
+      <div class="row"><button class="btn" type="button" id="closeBtn">Xong</button></div>
+    </div>
+  </div>
+</div>
+
+<script>window.SP_DATA=[{"id":"3234203","ten":"Chó Rottweiler","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3222987","ten":"Chó Beagle","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3195945","ten":"Chó Greyhound","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3171479","ten":"Chó Cavalier","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3151606","ten":"Chó Westie","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3131913","ten":"Chó Poodle","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3116582","ten":"Chó Cocker","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3104762","ten":"Chó Bichon","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3072674","ten":"Chó Corgi","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3049969","ten":"Chó Becgie","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3037831","ten":"Chó Border Collie","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3022820","ten":"Chó Lạp xưởng","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3006420","ten":"Chó Golden","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2998358","ten":"Chó Chihuahua","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2990447","ten":"Ngỗng","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2975048","ten":"Chuột cống","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2833463","ten":"Chó Bull Pháp","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2491045","ten":"Capybara","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2474104","ten":"Lừa","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2401028","ten":"Bò lông dài","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"2172989","ten":"Cừu","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1958026","ten":"Gà tây","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1735679","ten":"Dê","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1549806","ten":"Ngựa","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1313029","ten":"Chuột","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1287315","ten":"Bò sữa","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1284087","ten":"Chuột lang","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1239794","ten":"Lạc đà Alpaca","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1216053","ten":"Gà con","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1102628","ten":"Chó","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1085872","ten":"Mèo","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1080185","ten":"Heo","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1075593","ten":"Hamster","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"1017964","ten":"Vịt","nhom":"Thú nuôi","loai":"dt","anh":""},{"id":"3265013","ten":"Chồn Opossum","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2922713","ten":"Tắc kè hoa","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2866389","ten":"Lửng","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2854305","ten":"Báo đen","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2755850","ten":"Lười","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2688316","ten":"Ếch","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2683035","ten":"Cầy Meerkat","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2661730","ten":"Nhím","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2655562","ten":"Lạc đà","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2633911","ten":"Hổ","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2616755","ten":"Heo rừng","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2193319","ten":"Khủng long Stego","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2069471","ten":"Gấu Bắc cực con","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1934054","ten":"Hải ly","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1721020","ten":"Khỉ đột","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1660186","ten":"Khủng long T-Rex","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1580245","ten":"Gấu mèo","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1544164","ten":"Sư tử","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1492010","ten":"Sói","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1448999","ten":"Khủng long 3 sừng","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1428851","ten":"Chuột túi","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1382855","ten":"Gấu trúc","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1355756","ten":"Khỉ","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1319468","ten":"Rồng","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1257745","ten":"Nai sừng tấm","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1205637","ten":"Kỳ lân","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1184375","ten":"Cáo","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1157708","ten":"Hươu cao cổ","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1115047","ten":"Sóc","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1096909","ten":"Cá sấu","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1067674","ten":"Gấu Bắc cực","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1060702","ten":"Voi","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1048481","ten":"Tê giác","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1044735","ten":"Ếch 2","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1040315","ten":"Rắn","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1015437","ten":"Gấu Koala","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"1008415","ten":"Hà mã","nhom":"Hoang dã","loai":"dt","anh":""},{"id":"2954733","ten":"Chim cánh cụt","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"2896691","ten":"Cá ngựa","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"2880087","ten":"Cua","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"2729331","ten":"Rái cá","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"2716169","ten":"Cá","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1622690","ten":"Kỳ lân biển","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1374179","ten":"Cá voi","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1333059","ten":"Cá mập","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1305306","ten":"Thú mỏ vịt","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1262519","ten":"Kỳ giông Axolotl","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1244410","ten":"Rùa","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1227326","ten":"Cá heo","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1108485","ten":"Hải cẩu","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"1100449","ten":"Bạch tuộc","nhom":"Dưới nước","loai":"dt","anh":""},{"id":"2837268","ten":"Đại bàng","nhom":"Bay","loai":"dt","anh":""},{"id":"2817225","ten":"Bướm","nhom":"Bay","loai":"dt","anh":""},{"id":"2808129","ten":"Quạ","nhom":"Bay","loai":"dt","anh":""},{"id":"2777494","ten":"Thiên nga","nhom":"Bay","loai":"dt","anh":""},{"id":"2602732","ten":"Chim Robin","nhom":"Bay","loai":"dt","anh":""},{"id":"2442310","ten":"Bọ rùa","nhom":"Bay","loai":"dt","anh":""},{"id":"2216866","ten":"Ong","nhom":"Bay","loai":"dt","anh":""},{"id":"2150444","ten":"Chim Hồng y","nhom":"Bay","loai":"dt","anh":""},{"id":"2138973","ten":"Vẹt Macaw","nhom":"Bay","loai":"dt","anh":""},{"id":"1950089","ten":"Hồng hạc","nhom":"Bay","loai":"dt","anh":""},{"id":"1364635","ten":"Cú","nhom":"Bay","loai":"dt","anh":""},{"id":"1187250","ten":"Vẹt","nhom":"Bay","loai":"dt","anh":""},{"id":"2943430","ten":"Gấu","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"2930831","ten":"Hải cẩu","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"2702620","ten":"Cá heo","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"2427705","ten":"Thỏ","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"2388221","ten":"Rái cá ôm tim","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"2026621","ten":"Tuần lộc","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1923531","ten":"Axolotl","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1900222","ten":"Nhện","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1690296","ten":"Capybara","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1678157","ten":"Gấu trúc","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1631784","ten":"Cá mập","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1608221","ten":"Cá sấu","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1566886","ten":"Hà mã","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1535514","ten":"Cáo","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1517934","ten":"Chó","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1419327","ten":"Voi móc khóa","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1397464","ten":"Mèo","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"1377643","ten":"Heo móc khóa","nhom":"Khớp nối Flexi","loai":"dt","anh":""},{"id":"2130493","ten":"Chim cánh cụt mũ Noel","nhom":"Lễ - Noel","loai":"dt","anh":""},{"id":"2092355","ten":"Hà mã mũ Noel","nhom":"Lễ - Noel","loai":"dt","anh":""},{"id":"2083719","ten":"Chó mũ Noel","nhom":"Lễ - Noel","loai":"dt","anh":""},{"id":"2040289","ten":"Mèo mũ Noel","nhom":"Lễ - Noel","loai":"dt","anh":""},{"id":"1999190","ten":"Gấu Bắc cực mũ Noel","nhom":"Lễ - Noel","loai":"dt","anh":""},{"id":"1968949","ten":"Tuần lộc","nhom":"Lễ - Noel","loai":"dt","anh":""},{"id":"3702011","ten":"Yêu tinh Noel","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"2119518","ten":"Thần lùn Noel","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"3649928","ten":"Chúa Giê-su","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"3603864","ten":"Hộp quà Noel","nhom":"Lễ - Noel","loai":"dv","anh":""},{"id":"3563924","ten":"Thiên thần","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"3523609","ten":"Bà già Noel","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"2103225","ten":"Ông già Noel","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"2064230","ten":"Bánh gừng","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"2051567","ten":"Mũ Noel nhỏ","nhom":"Lễ - Noel","loai":"dv","anh":""},{"id":"2032176","ten":"Hộp quả châu Noel","nhom":"Lễ - Noel","loai":"dv","anh":""},{"id":"2007583","ten":"Cây thông Noel","nhom":"Lễ - Noel","loai":"dv","anh":""},{"id":"1984520","ten":"Người tuyết","nhom":"Lễ - Noel","loai":"nv","anh":""},{"id":"3406702","ten":"Chó trong bí ngô","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"3392737","ten":"Mèo trong bí ngô","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"3309958","ten":"Dơi","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"3243295","ten":"Mèo đen","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"1893866","ten":"Mèo bí ngô","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"1793688","ten":"Ốc sên bí ngô","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"1778778","ten":"Chó ma","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"1757860","ten":"Dơi 2","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"1750644","ten":"Mèo ma","nhom":"Lễ - Halloween","loai":"dt","anh":""},{"id":"3471602","ten":"Frankenstein","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"3419904","ten":"Ma cầm bảng Boo","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"3380360","ten":"Ma trong bí ngô","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"3359248","ten":"Ma phù thủy","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"3333232","ten":"Bí ngô mặt cười","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"3291875","ten":"Ma dễ thương","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"3279224","ten":"Ma bí ngô","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1874565","ten":"Thần chết ôm tim","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1858202","ten":"Bí ngô dễ thương","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1842263","ten":"Thần chết","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1818260","ten":"Ma ôm tim","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1785486","ten":"Bí ngô mặt cười 2","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1741531","ten":"Ma Halloween","nhom":"Lễ - Halloween","loai":"nv","anh":""},{"id":"1832542","ten":"Móc khóa đầu lâu","nhom":"Lễ - Halloween","loai":"dv","anh":""},{"id":"2363413","ten":"Voi thổi tim","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"2349327","ten":"Mèo bóng tim","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"2310607","ten":"Chó ôm tim","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"2286979","ten":"Mèo ôm tim","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"2273459","ten":"Rái cá ôm tim","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"2244400","ten":"Ốc sên","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"1013106","ten":"Chim cánh cụt","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"1005519","ten":"Gấu Teddy","nhom":"Lễ - Valentine","loai":"dt","anh":""},{"id":"2378656","ten":"Bé tim","nhom":"Lễ - Valentine","loai":"nv","anh":""},{"id":"2329301","ten":"Hoa hồng","nhom":"Lễ - Valentine","loai":"dv","anh":""},{"id":"1033958","ten":"Chậu cây tim","nhom":"Lễ - Valentine","loai":"dv","anh":""},{"id":"1018349","ten":"Móc khóa tim 2 mặt","nhom":"Lễ - Valentine","loai":"dv","anh":""},{"id":"2579958","ten":"Thỏ ôm cà rốt","nhom":"Lễ - Phục sinh","loai":"dt","anh":""},{"id":"2550143","ten":"Thỏ","nhom":"Lễ - Phục sinh","loai":"dt","anh":""},{"id":"2531281","ten":"Gà nở","nhom":"Lễ - Phục sinh","loai":"dt","anh":""},{"id":"2517145","ten":"Thỏ ôm tim","nhom":"Lễ - Phục sinh","loai":"dt","anh":""},{"id":"2509337","ten":"Thỏ ôm trứng","nhom":"Lễ - Phục sinh","loai":"dt","anh":""},{"id":"992786","ten":"Thỏ Phục sinh","nhom":"Lễ - Phục sinh","loai":"dt","anh":""},{"id":"1208924","ten":"Hộp trứng tai thỏ","nhom":"Lễ - Phục sinh","loai":"dv","anh":""},{"id":"3483030","ten":"Lá phong","nhom":"Đồ vật","loai":"dv","anh":""},{"id":"3443056","ten":"Hạt sồi","nhom":"Đồ vật","loai":"dv","anh":""},{"id":"2450492","ten":"Móc khóa cỏ 4 lá","nhom":"Đồ vật","loai":"dv","anh":""},{"id":"995991","ten":"Đế nến","nhom":"Đồ vật","loai":"dv","anh":""},{"id":"992197","ten":"Bình hoa Bắc Âu","nhom":"Đồ vật","loai":"dv","anh":""}];</script>
+<script>
+document.getElementById("nojs").hidden = true; document.getElementById("cartBar").hidden = false; document.getElementById("topBar").hidden = false;
+const ZALO = "0388846032", LS = "tottoy-cart-v1";
+const NHOM = ["Thú nuôi","Hoang dã","Dưới nước","Bay","Khớp nối Flexi","Lễ - Noel","Lễ - Halloween","Lễ - Valentine","Lễ - Phục sinh","Đồ vật"];
+const TEN_NHOM = {"Khớp nối Flexi":"Khớp nối (Flexi)","Lễ - Noel":"Noel","Lễ - Halloween":"Halloween","Lễ - Valentine":"Valentine","Lễ - Phục sinh":"Phục sinh"};
+let SP = [], byId = {}, filter = "", query = "";
+let cart = {}; // id -> {n, note}
+try { cart = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) { cart = {}; }
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+function save() { try { localStorage.setItem(LS, JSON.stringify(cart)); } catch (e) {} }
+
+function renderChips() {
+  const counts = {}; SP.forEach(p => counts[p.nhom] = (counts[p.nhom] || 0) + 1);
+  const list = [["", "Tất cả", SP.length], ...NHOM.filter(n => counts[n]).map(n => [n, TEN_NHOM[n] || n, counts[n]])];
+  $("#chips").innerHTML = list.map(([v, t, c]) => `<button class="chip" type="button" data-v="${esc(v)}" aria-pressed="${v === filter}">${esc(t)} <small>${c}</small></button>`).join("");
+}
+function card(p) {
+  const it = cart[p.id], n = it ? it.n : 0;
+  const tag = p.loai === "nv" ? ' · <span class="tag">nhân vật</span>' : p.loai === "dv" ? ' · <span class="tag">đồ vật</span>' : "";
+  return `<article class="card${n ? " on" : ""}" data-id="${p.id}">
+    <img src="${esc(p.anh)}" alt="${esc(p.ten)}" loading="lazy" width="480" height="360">
+    <div class="cb"><div class="meta">${esc(TEN_NHOM[p.nhom] || p.nhom)}${tag}</div>
+    <div class="name">${esc(p.ten)}</div>
+    <div class="qty"><button type="button" data-a="-" aria-label="Bớt ${esc(p.ten)}">−</button>
+      <input id="q-${p.id}" inputmode="numeric" value="${n}" aria-label="Số lượng ${esc(p.ten)}">
+      <button type="button" data-a="+" aria-label="Thêm ${esc(p.ten)}">+</button></div>
+    ${n ? `<input class="note" id="n-${p.id}" placeholder="Màu: như ảnh (ghi nếu muốn khác)" value="${esc(it.note || "")}" aria-label="Ghi chú màu ${esc(p.ten)}">` : ""}
+    </div></article>`;
+}
+function renderGrid() {
+  const qf = fold(query.trim());
+  const list = SP.filter(p => (!filter || p.nhom === filter) && (!qf || fold(p.ten + " " + p.nhom).includes(qf)));
+  $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">Không có mẫu nào khớp “${esc(query)}”.</p>`;
+}
+function renderCart() {
+  const ids = Object.keys(cart).filter(id => byId[id] && cart[id].n > 0);
+  const total = ids.reduce((s, id) => s + cart[id].n, 0);
+  $("#cCount").textContent = total; $("#cKinds").textContent = ids.length + " mẫu";
+  $("#openBtn").disabled = !total; $("#clearBtn").hidden = !total;
+}
+function setQty(id, n) {
+  n = Math.max(0, Math.min(999, parseInt(n, 10) || 0));
+  if (n) cart[id] = {n, note: (cart[id] && cart[id].note) || ""}; else delete cart[id];
+  save();
+  const el = document.querySelector(`.card[data-id="${id}"]`);
+  if (el) { const f = document.activeElement && document.activeElement.id; el.outerHTML = card(byId[id]); if (f) { const x = document.getElementById(f); if (x) { x.focus(); if (x.setSelectionRange) { const L = x.value.length; x.setSelectionRange(L, L); } } } }
+  renderCart();
+}
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const id = b.closest(".card").dataset.id, cur = cart[id] ? cart[id].n : 0;
+  setQty(id, cur + (b.dataset.a === "+" ? 1 : -1));
+});
+$("#grid").addEventListener("change", e => {
+  const id = e.target.closest(".card") && e.target.closest(".card").dataset.id; if (!id) return;
+  if (e.target.id.startsWith("q-")) setQty(id, e.target.value);
+});
+$("#grid").addEventListener("input", e => {
+  if (e.target.id && e.target.id.startsWith("n-")) { const id = e.target.id.slice(2); if (cart[id]) { cart[id].note = e.target.value.slice(0, 120); save(); } }
+});
+$("#chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; filter = b.dataset.v; renderChips(); renderGrid(); });
+$("#q").addEventListener("input", e => { query = e.target.value; renderGrid(); });
+$("#clearBtn").addEventListener("click", () => { if ($("#clearBtn").dataset.sure) { cart = {}; save(); renderGrid(); renderCart(); delete $("#clearBtn").dataset.sure; $("#clearBtn").textContent = "Xóa hết"; } else { $("#clearBtn").dataset.sure = 1; $("#clearBtn").textContent = "Bấm lần nữa để xóa"; setTimeout(() => { delete $("#clearBtn").dataset.sure; $("#clearBtn").textContent = "Xóa hết"; }, 3000); } });
+
+// ----- đặt hàng -----
+const F = ["fName", "fPhone", "fAddr", "fNote"];
+try { const d = JSON.parse(localStorage.getItem(LS + "-kh") || "{}"); F.forEach(k => { if (d[k] && k !== "fNote") $("#" + k).value = d[k]; }); } catch (e) {}
+function lines() { return Object.keys(cart).filter(id => byId[id] && cart[id].n > 0).map(id => ({p: byId[id], n: cart[id].n, note: (cart[id].note || "").trim()})); }
+function openSheet() {
+  const L = lines();
+  $("#lines").innerHTML = L.map(x => `<li><img src="${esc(x.p.anh)}" alt=""><div class="t">${esc(x.p.ten)}<small>${esc(x.note || "Màu như ảnh")}</small></div><div class="n">× ${x.n}</div></li>`).join("");
+  $("#step1").hidden = false; $("#step2").hidden = true; $("#sheet").hidden = false; $("#fErr").textContent = "";
+}
+$("#openBtn").addEventListener("click", openSheet);
+$("#backBtn").addEventListener("click", () => $("#sheet").hidden = true);
+$("#closeBtn").addEventListener("click", () => $("#sheet").hidden = true);
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet" && !sending) $("#sheet").hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !sending) $("#sheet").hidden = true; });
+let sending = false;
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); if (sending) return;
+  const v = Object.fromEntries(F.map(k => [k, $("#" + k).value.trim()]));
+  const digits = v.fPhone.replace(/\D/g, "");
+  if (!v.fName) return $("#fErr").textContent = "Nhập họ tên người nhận.";
+  if (digits.length < 9 || digits.length > 12) return $("#fErr").textContent = "Số điện thoại chưa đúng, cần 9–12 số.";
+  if (!v.fAddr) return $("#fErr").textContent = "Nhập địa chỉ nhận hàng.";
+  try { localStorage.setItem(LS + "-kh", JSON.stringify({fName: v.fName, fPhone: v.fPhone, fAddr: v.fAddr})); } catch (er) {}
+  const L = lines();
+  const don = {ten: v.fName, sdt: v.fPhone, diaChi: v.fAddr, ghiChu: v.fNote, web: $("#fWeb").value,
+    hang: L.map(x => ({id: x.p.id, ten: x.p.ten, sl: x.n, mau: x.note || "như ảnh"}))};
+  sending = true; $("#sendBtn").disabled = true; $("#sendBtn").textContent = "Đang gửi…"; $("#fErr").textContent = "";
+  const done = () => { sending = false; $("#sendBtn").disabled = false; $("#sendBtn").textContent = "Gửi đơn"; };
+  fetch("https://script.google.com/macros/s/AKfycbzFed1m0qsDh967GjPZPts_wRB1hlt3JCIbQzx-p5OvyIkSpYRKBx8b3uFWrLg4EVlCng/exec", { method: "POST", body: JSON.stringify(don), headers: { "Content-Type": "text/plain;charset=utf-8" }, credentials: "omit", redirect: "follow" })
+    .then(r => r.json()).then(r => {
+    if (!r.ok) throw new Error(r.loi || "");
+    done();
+    $("#okMa").textContent = "#" + r.ma;
+    $("#msg").textContent = L.map((x, i) => `${i + 1}. ${x.p.ten} × ${x.n} – màu: ${x.note || "như ảnh"}`).join("\n") + `\nTổng: ${r.tong} con`;
+    cart = {}; save(); renderGrid(); renderCart();
+    $("#step1").hidden = true; $("#step2").hidden = false;
+  }).catch(err => {
+    done(); $("#fErr").textContent = (err && err.message && err.message.startsWith("Lỗi:")) ? err.message.slice(4).trim() : "Chưa gửi được đơn (mạng yếu?). Bấm Gửi đơn lần nữa, hoặc nhắn Zalo 0388 846 032.";
+  });
+});
+
+
+(window.SP_DATA ? Promise.resolve(window.SP_DATA) : fetch("sp.json").then(r => { if (!r.ok) throw 0; return r.json(); })).then(d => {
+  SP = d; SP.forEach(p => { byId[p.id] = p; if (!p.anh) { const im = document.querySelector('#grid img[data-id="' + p.id + '"]'); p.anh = im ? im.getAttribute("src") : ""; } });
+  SP.sort((a, b) => NHOM.indexOf(a.nhom) - NHOM.indexOf(b.nhom));
+  renderChips(); renderGrid(); renderCart();
+}).catch(() => { $("#grid").innerHTML = '<p class="empty">Không tải được danh sách mẫu. Tải lại trang giúp shop nhé.</p>'; });
+
+</script>
