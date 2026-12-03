@@ -557,7 +557,7 @@ function moXem(id) {
 function tatXem() { if ($("#xem").hidden) return; $("#xem").hidden = true; document.body.style.overflow = ""; const c = document.querySelector('.card[data-id="' + xem + '"] .anh'); (c || truocXem || document.body).focus({preventScroll: true}); xem = ""; }
 const dongXem = () => { if (history.state && history.state.xem) history.back(); else tatXem(); };
 addEventListener("popstate", tatXem);
-function slXem(n) { const id = xem; setQty(id, n); if (cart[id] && mocTam != null) { cart[id].moc = mocTam; save(); } const y = $("#xPanel").scrollTop; veXem(); $("#xPanel").scrollTop = y; }
+function slXem(n) { const id = xem; setQty(id, n); if (cart[id] && mocTam != null) { cart[id].moc = mocTam; save(); renderCart(); } const y = $("#xPanel").scrollTop; veXem(); $("#xPanel").scrollTop = y; }
 $("#xem").addEventListener("click", e => {
   if (e.target.id === "xem") return dongXem();
   const b = e.target.closest("button[data-x]"); if (!b) return; const a = b.dataset.x, cur = cart[xem] ? cart[xem].n : 0;
